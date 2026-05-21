@@ -15,7 +15,7 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'Server configuration error (API Key missing)' });
   }
 
-  const prompt = `You are an expert HR Interviewer. Generate 3 thoughtful, high-signal behavioral interview questions for the role of: ${jobTitle}. Return results as a numbered list.`;
+  const prompt = `You are an expert HR Interviewer. Generate 3 thoughtful, high-signal behavioral interview questions for the role of: ${jobTitle}. Return only the numbered list of questions with no additional text.`;
 
   const models = [
     "google/gemma-4-26b-a4b-it:free",
@@ -79,4 +79,4 @@ export default async function handler(req, res) {
   
   // Return the secure, parsed response to our frontend
   return res.status(200).json({ questions: finalQuestions });
-}6+
+}
